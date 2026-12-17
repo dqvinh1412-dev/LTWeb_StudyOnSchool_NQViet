@@ -5,6 +5,18 @@
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
         http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
 
+    <context-param>
+        <param-name>custServEmail</param-name>
+        <param-value>customer-service@murach.com</param-value>
+    </context-param>
+
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <scripting-invalid>true</scripting-invalid>
+        </jsp-property-group>
+    </jsp-config>
+
     <listener>
         <listener-class>murach.data.DatabasePoolListener</listener-class>
     </listener>
@@ -21,10 +33,18 @@
         <servlet-name>SqlGatewayServlet</servlet-name>
         <servlet-class>murach.sql.SqlGatewayServlet</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>DatabaseGatewayServlet</servlet-name>
+        <servlet-class>murach.email.DatabaseGatewayServlet</servlet-class>
+    </servlet>
 
     <servlet-mapping>
         <servlet-name>EmailListServlet</servlet-name>
         <url-pattern>/emailList</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>EmailListServlet</servlet-name>
+        <url-pattern>/join-email</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>SurveyServlet</servlet-name>
@@ -34,9 +54,18 @@
         <servlet-name>SqlGatewayServlet</servlet-name>
         <url-pattern>/sqlGateway</url-pattern>
     </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>DatabaseGatewayServlet</servlet-name>
+        <url-pattern>/database-gateway</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>DatabaseGatewayServlet</servlet-name>
+        <url-pattern>/database-gateway/manage</url-pattern>
+    </servlet-mapping>
 
     <session-config>
         <session-timeout>30</session-timeout>
+        <tracking-mode>COOKIE</tracking-mode>
     </session-config>
 
     <welcome-file-list>

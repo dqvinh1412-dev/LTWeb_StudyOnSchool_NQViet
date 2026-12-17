@@ -24,14 +24,25 @@ public final class ConnectionPool {
                 return current;
             }
 
-            String jdbcUrl = System.getenv("DATABASE_URL");
+            String jdbcUrl = System.getenv("DB_URL");
             if (jdbcUrl == null || jdbcUrl.isBlank()) {
-                throw new SQLException("DATABASE_URL is not configured.");
+                jdbcUrl = System.getenv("DATABASE_URL");
+            }
+            if (jdbcUrl == null || jdbcUrl.isBlank()) {
+                throw new SQLException("DB_URL (or DATABASE_URL) is not configured.");
             }
 
             HikariConfig config = new HikariConfig();
             config.setPoolName("StudyOnSchoolPool");
             config.setJdbcUrl(jdbcUrl);
+            String username = System.getenv("DB_USER");
+            if (username != null && !username.isBlank()) {
+                config.setUsername(username);
+            }
+            String password = System.getenv("DB_PASSWORD");
+            if (password != null) {
+                config.setPassword(password);
+            }
             config.setMaximumPoolSize(5);
             config.setMinimumIdle(0);
             config.setConnectionTimeout(10_000);

@@ -1,28 +1,57 @@
 package murach.business;
 
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.persistence.Transient;
 import java.io.Serializable;
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "email_list_users")
 public class User implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long userId;
+
+    @Column(name = "first_name", nullable = false, length = 100)
     private String firstName;
+
+    @Column(name = "last_name", nullable = false, length = 100)
     private String lastName;
+
+    @Column(nullable = false, unique = true, length = 254)
     private String email;
+
+    @Transient
     private LocalDate dateOfBirth;
 
     public User() {
+        firstName = "";
+        lastName = "";
+        email = "";
     }
 
-    // Dùng cho luồng EmailListServlet cũ, không thu thập ngày sinh.
     public User(String firstName, String lastName, String email) {
         this(firstName, lastName, email, null);
     }
 
     public User(String firstName, String lastName, String email,
                 LocalDate dateOfBirth) {
+        this();
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.dateOfBirth = dateOfBirth;
+    }
+
+    public Long getUserId() {
+        return userId;
     }
 
     public String getFirstName() {

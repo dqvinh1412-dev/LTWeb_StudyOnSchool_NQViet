@@ -1,0 +1,72 @@
+body {
+    color: #111;
+    font: 1rem/1.35 Arial, Helvetica, sans-serif;
+    margin: 1.5rem clamp(1rem, 6vw, 2rem);
+}
+
+main {
+    max-width: 30rem;
+}
+
+h1 {
+    color: #007c80;
+    font-size: 1.5rem;
+}
+
+.join-form {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 14rem);
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+button {
+    font: inherit;
+}
+
+.join-form button {
+    justify-self: start;
+    margin-top: 0.6rem;
+    grid-column: 1 / -1;
+}
+
+.gateway-link {
+    margin-top: 1.5rem;
+}
+
+.message {
+    color: #a42121;
+}
+
+.gateway {
+    max-width: 60rem;
+}
+
+.gateway input[type="text"],
+.gateway input[type="email"] {
+    box-sizing: border-box;
+    width: 100%;
+    font: inherit;
+}
+
+.table-scroll {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border-bottom: 1px solid #ccc;
+    padding: 0.4rem;
+    text-align: left;
+    white-space: nowrap;
+}

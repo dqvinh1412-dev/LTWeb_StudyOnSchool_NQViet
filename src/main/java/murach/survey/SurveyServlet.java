@@ -11,9 +11,17 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.GregorianCalendar;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class SurveyServlet extends HttpServlet {
+
+    @Override
+    public void init() {
+        getServletContext().setAttribute("users", new CopyOnWriteArrayList<User>());
+    }
 
     @Override
     protected void doPost(HttpServletRequest request,
@@ -49,6 +57,10 @@ public class SurveyServlet extends HttpServlet {
         }
 
         User user = new User(firstName, lastName, email, dateOfBirth);
+        @SuppressWarnings("unchecked")
+        List<User> users = (List<User>) getServletContext().getAttribute("users");
+        users.add(user);
+
         Survey survey = new Survey(
                 user,
                 getValue(request, "heardFrom"),
@@ -59,6 +71,7 @@ public class SurveyServlet extends HttpServlet {
 
         SurveyDTO result = new SurveyDTO(user, survey);
         request.setAttribute("result", result);
+        request.setAttribute("currentDate", new Date());
 
         GregorianCalendar currentDate = new GregorianCalendar();
         request.setAttribute("currentYear", currentDate.get(Calendar.YEAR));

@@ -1,108 +1,41 @@
-<%@ include file="includes/header.html" %>
-<img src="images/murachlogo.png" alt="Murach Logo" width="150">
-<h1>Survey</h1>
-<p>
-    If you have a moment, we'd appreciate it if you would
-    fill out this survey.
-</p>
-<form action="survey" method="post">
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Join our email list</title>
+    <link rel="stylesheet" href="<c:url value='/email.css' />">
+</head>
+<body>
+<main>
+    <h1>Join our email list</h1>
+    <p>To join our email list, enter your name and email address below.</p>
 
-    <h2>Your information:</h2>
+    <c:if test="${not empty message}">
+        <p class="message" role="alert"><c:out value="${message}" /></p>
+    </c:if>
 
-    <div class="form-row">
-        <label for="firstName">First Name</label>
-        <input type="text" id="firstName" name="firstName" required>
-    </div>
+    <form class="join-form" action="<c:url value='/join-email' />" method="post">
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" autocomplete="email" maxlength="254"
+               value="<c:out value='${subscription.email}' />" required>
 
-    <div class="form-row">
-        <label for="lastName">Last Name</label>
-        <input type="text" id="lastName" name="lastName" required>
-    </div>
+        <label for="firstName">First Name:</label>
+        <input type="text" name="firstName" id="firstName" autocomplete="given-name" maxlength="100"
+               value="<c:out value='${subscription.firstName}' />" required>
 
-    <div class="form-row">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required>
-    </div>
+        <label for="lastName">Last Name:</label>
+        <input type="text" name="lastName" id="lastName" autocomplete="family-name" maxlength="100"
+               value="<c:out value='${subscription.lastName}' />" required>
 
-    <div class="form-row">
-        <label for="dateOfBirth">Date of Birth</label>
-        <input type="date" id="dateOfBirth" name="dateOfBirth" required>
-    </div>
+        <button type="submit">Join Now</button>
+    </form>
 
-    <h2>How did you hear about us?</h2>
-
-    <div class="choice-group">
-
-        <label class="choice">
-            <input type="radio" name="heardFrom"
-                   value="searchEngine" checked>
-            Search engine
-        </label>
-
-        <label class="choice">
-            <input type="radio" name="heardFrom"
-                   value="wordOfMouth">
-            Word of mouth
-        </label>
-
-        <label class="choice">
-            <input type="radio" name="heardFrom"
-                   value="socialMedia">
-            Social Media
-        </label>
-
-        <label class="choice">
-            <input type="radio" name="heardFrom"
-                   value="other">
-            Other
-        </label>
-
-    </div>
-
-    <h2>
-        Would you like to receive announcements
-        about new CDs and special offers?
-    </h2>
-
-    <div class="checkbox-group">
-
-        <div>
-            <label class="choice">
-                <input type="checkbox" name="announcements"
-                       value="yes">
-                YES, I'd like that.
-            </label>
-        </div>
-
-        <div>
-            <label class="choice">
-                <input type="checkbox" name="productUpdates"
-                       value="yes">
-                YES, please send me updates.
-            </label>
-        </div>
-
-    </div>
-
-    <div class="contact-row">
-
-        <label for="contactBy">Please contact me by:</label>
-
-        <select name="contactBy" id="contactBy">
-            <option value="both">Email or postal mail</option>
-            <option value="email">Email only</option>
-            <option value="postal">Postal mail only</option>
-        </select>
-
-    </div>
-
-    <div class="submit-row">
-        <input type="submit" value="Submit" id="submit">
-    </div>
-
-</form>
-
-<p><a href="emailList">Đăng ký nhận email</a></p>
-<p><a href="sqlGateway">Mở SQL Gateway</a></p>
-
-<%@ include file="includes/footer.jsp" %>
+    <p class="gateway-link"><a href="<c:url value='/database-gateway' />">Database Gateway</a></p>
+    <p><a href="<c:url value='/survey-form.jsp' />">Take the survey</a></p>
+    <p><a href="<c:url value='/sqlGateway' />">SQL Gateway</a></p>
+</main>
+</body>
+</html>

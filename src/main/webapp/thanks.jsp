@@ -49,6 +49,22 @@
         <p>Cách liên hệ: <c:out value="${result.survey.contactBy}"/></p>
     </c:if>
 
-    <p><a href="index.jsp">Quay lại khảo sát</a></p>
+    <h2>Chi tiết khảo sát</h2>
+    <p>Thời gian hiện tại: <c:out value="${requestScope.currentDate}"/></p>
+    <p>Email hỗ trợ: <c:out value="${initParam.custServEmail}"/></p>
+
+    <h2>Người đã hoàn thành khảo sát</h2>
+    <ul>
+        <c:forEach var="surveyUser" items="${applicationScope.users}" begin="0" end="1">
+            <li>
+                <c:out value="${surveyUser.firstName}"/>
+                <c:out value="${surveyUser.lastName}"/> —
+                <c:out value="${surveyUser.email}"/>
+            </li>
+        </c:forEach>
+    </ul>
+
+    <p><a href="survey-form.jsp">Quay lại khảo sát</a></p>
+    <p><a href="index.jsp">Return to the email list</a></p>
 </body>
 </html>
